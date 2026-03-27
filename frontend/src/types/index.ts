@@ -30,6 +30,7 @@ export interface TokenInfo {
   decimals: number
   creator: string
   createdAt: number // unix seconds (u64 from contract)
+  burn_enabled: boolean // whether burning is enabled for this token
   totalSupply?: string // derived from events, not stored on contract
   metadataUri?: string // stored separately in contract
 }

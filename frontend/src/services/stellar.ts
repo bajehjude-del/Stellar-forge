@@ -640,6 +640,7 @@ export class StellarService {
         decimals: Number(native.decimals ?? 7),
         creator: native.creator?.toString() ?? '',
         createdAt: Number(native.created_at ?? 0),
+        burn_enabled: native.burn_enabled !== false, // defaults to true
       }
     } catch (err) {
       throw parseContractError(err)
@@ -706,6 +707,7 @@ export class StellarService {
         totalSupply: '0',
         creator: '',
         createdAt: 0,
+        burn_enabled: true,
         metadataUri: undefined,
       }
     }
@@ -733,6 +735,7 @@ export class StellarService {
       totalSupply: supply.toString(),
       creator: creationEvent?.data.creator ?? '',
       createdAt: creationEvent?.timestamp ?? 0,
+      burn_enabled: true, // not derivable from events; default to true
       metadataUri: metadataEvent?.data.metadataUri,
     }
   }
